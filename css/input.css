@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+
+
+
+
+
+
+/* === PRELOADER STYLES === */
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #09433b;
+    /* Green background */
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+#preloader.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* Logo with heartbeat animation */
+.logo-heart img {
+    width: 120px;
+    border-radius: 50%;
+    border: 3px solid #fbc493;
+    /* Peach border */
+    animation: heartbeat 1.5s infinite ease-in-out;
+}
+
+@keyframes heartbeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    30% {
+        transform: scale(1.2);
+    }
+
+    60% {
+        transform: scale(1);
+    }
+}
+
+/* Loading text */
+.preloader-text {
+    margin-top: 15px;
+    font-size: 18px;
+    font-family: Arial, sans-serif;
+    color: #fbc493;
+    /* Peach text */
+    letter-spacing: 2px;
+    animation: fadeBlink 2s infinite;
+}
+
+@keyframes fadeBlink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* Progress bar wrapper */
+.progress-bar {
+    position: relative;
+    width: 80%;
+    max-width: 400px;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    overflow: hidden;
+    margin: 20px auto 0 auto;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Progress animation with glowing gradient */
+.progress {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(270deg, #fbc493, #ffad7e, #fbc493);
+    background-size: 300% 300%;
+    border-radius: 6px;
+    transition: width 0.3s ease;
+    animation: glowMove 3s infinite linear;
+}
+
+@keyframes glowMove {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Percentage text above bar */
+.progress-percent {
+    position: absolute;
+    top: -28px;
+    right: 0;
+    font-size: 14px;
+    font-weight: bold;
+    color: #fbc493;
+}
+
+/* button styles */
+/* From Uiverse.io by alexroumi */ 
+section button {
+ border: unset;
+ color: #09433b;
+ z-index: 1;
+ background: #e8e8e8;
+ position: relative;
+ transition: all 250ms;
+ overflow: hidden;
+}
+
+section button::before {
+ content: "";
+ position: absolute;
+ top: 0;
+ left: 0;
+ height: 100%;
+ width: 0;
+ background-color: #09433b;
+ z-index: -1;
+ transition: all 250ms
+}
+
+section button:hover {
+ color: #e8e8e8;
+}
+
+section button:hover::before {
+ width: 100%;
+}
+
+/* Common styles for both buttons */
+.swiper-button-next,
+.swiper-button-prev {
+  color: #fff;              /* Change arrow color */
+  width: 40px;              /* Button width */
+  height: 40px;             /* Button height */
+  background: rgba(0, 0, 0, 0.5); /* Background behind arrow */
+  border-radius: 2%;       /* Make them circular */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s ease;
+  overflow: hidden;
+  position: relative;
+}
+
+
+

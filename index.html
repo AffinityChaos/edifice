@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDIFICE DESIGNER | HOME</title>
+
+    <!-- Alpine.js for interactivity -->
+    <!-- Alpine.js -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
+
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Preloader -->
+    <!-- <div id="preloader">
+        <div class="logo-heart">
+            <img src="assets/Edifice-Designer-Logo2.jpg" alt="Logo">
+        </div>
+        <div class="preloader-text">Loading...</div>
+        <div class="progress-bar">
+            <div class="progress"></div>
+            <span class="progress-percent">0%</span>
+        </div>
+    </div> -->
+
+    <!-- HEADER -->
+    <header x-data="{ scrolled: false }"
+        x-init="window.addEventListener('scroll', () => { scrolled = window.scrollY > 50 })"
+        :class="scrolled ? 'bg-[#09433b] shadow-md' : 'bg-transparent'"
+        class="fixed top-0 left-0 w-full z-50 transition duration-300 ease-in-out px-4 lg:px-16 xl:px-8">
+
+        <div class="max-w-7xl mx-auto py-4 flex justify-between items-center">
+            <!-- LOGO -->
+            <a href="index.html">
+                <img :src="scrolled ? 'assets/Edifice-Designer-Logo.png' : 'assets/Edifice-Designer-Logo.png'"
+                    alt="Edifice Logo" class="h-12 lg:h-10 xl:h-14 transition duration-300 ease-in-out" />
+            </a>
+
+            <!-- DESKTOP NAV -->
+            <nav class="hidden md:flex space-x-8 items-center text-[#fbc493]">
+                <a href="index.html"
+                    class="text-[#fbc493] border-b-2 border-[#fbc493] hover:text-[#fbc493] transition text-sm xl:text-base">Home</a>
+                <a href="about.html" class="text-white hover:text-[#fbc493] transition text-sm xl:text-base">About
+                    Us</a>
+
+                <!-- Services Dropdown -->
+                <div x-data="{ open: false }" class="relative" @mouseenter="open = true" @mouseleave="open = false">
+                    <button class="flex items-center gap-1 text-white hover:text-[#fbc493] transition">
+                        Services <i class="fa-solid fa-chevron-down text-xs"></i>
+                    </button>
+
+                    <!-- Dropdown Menu -->
+                    <div x-show="open" @click.outside="open = false"
+                        x-transition:enter="transition ease-out duration-200"
+                        x-transition:enter-start="opacity-0 transform scale-95 -translate-y-2"
+                        x-transition:enter-end="opacity-100 transform scale-100 translate-y-0"
+                        x-transition:leave="transition ease-in duration-150"
+                        x-transition:leave-start="opacity-100 transform scale-100 translate-y-0"
+                        x-transition:leave-end="opacity-0 transform scale-95 -translate-y-2"
+                        class="fixed left-0 mt-6 p-8 bg-[#09433b] text-[#09433b] w-full origin-top">
+                        <div class="max-w-7xl mx-auto px-6 lg:px-16">
+                            <div class="grid grid-cols-4 gap-4 p-6">
+                                <div></div>
+                                <div class="flex flex-col space-y-2.5">
+                                    <h5 class="text-xl text-[#fbc493] font-medium">Customized Furniture</h5>
+                                    <hr class="w-[80%] border-[#fbc493] my-2">
+                                    <a class="text-base hover:text-[#fbc493] text-white transition"
+                                        href="modular.html">Modular Furniture</a>
+                                    <a class="text-base hover:text-[#fbc493] text-white transition"
+                                        href="wardrobes.html">Modular Wardrobe</a>
+                                    <a class="text-base hover:text-[#fbc493] text-white transition"
+                                        href="kitchen.html">Kitchen Furniture</a>
+                                    <a class="text-base hover:text-[#fbc493] text-white transition"
+                                        href="office.html">Office Furniture</a>
+                                </div>
+                                <div class="flex flex-col space-y-2.5">
+                                    <h5 class="text-xl text-[#fbc493] font-medium">Turnkey Execution</h5>
+                                    <hr class="w-[80%] border-[#fbc493] my-2">
+                                    <a class="text-base hover:text-[#fbc493] text-white transition"
+                                        href="interior.html">Interior Designing</a>
+                                    <a class="text-base hover:text-[#fbc493] text-white transition"
+                                        href="renovation.html">Renovation</a>
+                                    <a class="text-base hover:text-[#fbc493] text-white transition"
+                                        href="landscape.html">Landscape Designing</a>
+                                    <a class="text-base hover:text-[#fbc493] text-white transition"
+                                        href="decoration.html">Event Decoration</a>
+                                </div>
+                                <div class="flex flex-col space-y-2.5">
+                                    <h5 class="text-xl text-[#fbc493] font-medium">Civil & Construction</h5>
+                                    <hr class="w-[80%] border-[#fbc493] my-2">
+
+                                    <a class="text-base hover:text-[#fbc493] text-white transition"
+                                        href="interior.html">Residential Construction</a>
+                                    <a class="text-base hover:text-[#fbc493] text-white transition"
+                                        href="renovation.html">Commercial Construction</a>
+                                    <a class="text-base hover:text-[#fbc493] text-white transition"
+                                        href="landscape.html">Structural Work</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <a href="portfolio.html"
+                    class="text-white hover:text-[#fbc493] transition text-sm xl:text-base">Portfolio</a>
+                <a href="contact.html"
+                    class="text-white hover:text-[#fbc493] transition text-sm xl:text-base">Contact</a>
+
+                <button
+                    class="ml-4 px-3 py-1.5 bg-[#fbc493] text-[#09433b] font-medium rounded hover:bg-[#e3a87c] transition">
+                    Get a Quote
+                </button>
+            </nav>
+            <div class="md:hidden" x-data="{ open: false }">
+                <button @click="open = !open" class="focus:outline-none text-[#fbc493]">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path :class="{'hidden': open, 'inline-flex': !open }" class="inline-flex"
+                            stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16">
+                        </path>
+                        <path :class="{'hidden': !open, 'inline-flex': open }" class="hidden" stroke-linecap="round"
+                            stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+
+                <!-- Mobile Dropdown -->
+                <div x-show="open" x-transition=""
+                    class="h-[90vh] absolute top-18 left-0 w-full bg-[#09433b] border-t border-[#fbc493] shadow-md"
+                    style="display: none;">
+                    <div class="flex flex-col p-4 space-y-4">
+
+                        <a class="text-base hover:text-[#fbc493] text-white transition" href="index.html">Home</a>
+                        <a class="text-base hover:text-[#fbc493] text-white transition" href="about.html">About Us</a>
+
+                        <!-- Mobile Submenu Accordion -->
+                        <div x-data="{ openSub: false }">
+                            <button @click="openSub = !openSub"
+                                class="flex justify-between items-center text-base w-full hover:text-[#fbc493] text-white transition">
+                                Our services
+                                <svg :class="{'rotate-180': openSub}" class="w-4 h-4 transform transition-transform"
+                                    fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div x-show="openSub" x-transition="" class="pl-4 mt-2 space-y-2" style="display: none;">
+                                <a class="block text-base py-1 hover:text-[#fbc493] text-white transition"
+                                    href="/officeglass">Customized Furniture</a>
+                                <a class="block text-base py-1 hover:text-[#fbc493] text-white transition"
+                                    href="/shower">Turnkey Execution</a><a
+                                    class="block text-base py-1 hover:text-[#fbc493] text-white transition"
+                                    href="/shower">Civil & Construction</a>
+                            </div>
+                        </div>
+
+                        <a class="text-base hover:text-[#fbc493] text-white transition"
+                            href="portfolio.html">Portfolio</a>
+                        <a class="text-base hover:text-[#fbc493] text-white transition" href="blog.html">Blogs</a>
+                        <a class="text-base hover:text-[#fbc493] text-white transition" href="contact.html">Contact
+                            Us</a>
+                        <!-- <div class="space-y-1 md:space-y-1 text-[#fbc493]">
+                            <p class="block text-base hover:text-white transition-colors none-italic  md:text-left py-1.5 md:py-0">
+                                <i class="fa-solid fa-location-dot"></i> 
+                            </p>
+                            <p class="block text-base "><a href="mailto:edificedesigner@gmail.com" class="block text-base hover:text-white transition-colors  md:text-left py-1.5 md:py-0"><i class="fa-regular fa-envelope"></i> : edificedesigner@gmail.com</a></p>
+                            <p class="block text-base"><i class="fa-solid fa-phone"></i> : <a href="tel:9999998398" class="text-base hover:text-white transition-colors  md:text-left py-1.5 md:py-0">+91-999-999-8398</a>
+                            </p>
+                        </div> -->
+                        <div class="flex space-x-2 items-center w-full text-[#fbc493]">
+                            <a href=""
+                                class="bg-[#09433b] hover:text-blue-900 hover:bg-white text-lg transition w-10 h-10 shadow-xs p-1 border border-[#fbc493] rounded-full flex items-center justify-center"><i
+                                    class="fa-brands fa-facebook-f "></i></a>
+                            <a href=""
+                                class="bg-[#09433b] hover:text-pink-600 hover:bg-white text-lg transition w-10 h-10 shadow-xs p-1 border border-[#fbc493] rounded-full flex items-center justify-center"><i
+                                    class="fa-brands fa-instagram"></i></a>
+                            <a href=""
+                                class="bg-[#09433b] hover:text-blue-700 hover:bg-white text-lg transition w-10 h-10 shadow-xs p-1 border border-[#fbc493] rounded-full flex items-center justify-center"><i
+                                    class="fa-brands fa-linkedin"></i></a>
+                            <a href=""
+                                class="bg-[#09433b] hover:text-black hover:bg-white text-lg transition w-10 h-10 shadow-xs p-1 border border-[#fbc493] rounded-full flex items-center justify-center"><i
+                                    class="fa-brands fa-x-twitter"></i></a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+
+
+        </div>
+    </header>
+    <!-- hero section -->
+    <section class="bg-[#000]">
+
+        <!-- Slider main container -->
+        <div class="swiper hero-swiper w-full h-[90vh] lg:h-[100vh]">
+            <!-- Additional required wrapper -->
+            <div class="swiper-wrapper">
+                <!-- Slides -->
+                <div class="swiper-slide">
+                    <div class="relative w-full h-screen overflow-hidden">
+                        <img src="assets/hero/banner1.jpg" alt="Hero Image"
+                            class="w-full h-full object-cover brightness-75">
+
+                        <div class="absolute inset w-full bg-black/40"></div>
+                        <div class="absolute inset-0 flex flex-col justify-center items-start w-full max-w-7xl mx-auto">
+                            <div class="max-w-7xl text-white px-4 lg:px-16 space-y-6">
+                                <h1 class="text-4xl lg:text-5xl font-normal drop-shadow-amber-100 text-shadow-sm">Reliable Civil & Construction Services</h1>
+                                <p class="text-lg lg:text-xl max-w-3xl text-shadow-sm drop-shadow-amber-50">
+                                    Building strong foundations with trusted civil engineering, residential, and
+                                    commercial construction projects — delivered on time with quality assurance.
+                                </p>
+
+                                <a href="contact.html"><button
+                                        class="px-6 py-3 bg-[#fbc493] text-[#09433b] font-medium hover:bg-[#e3a87c] transition">Get
+                                        a Quote</button></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="relative w-full h-screen overflow-hidden">
+                        <img src="assets/hero/banner2.jpg" alt="Hero Image"
+                            class="w-full h-full object-cover brightness-75">
+
+                        <div class="absolute inset w-full bg-black/40"></div>
+                        <div class="absolute inset-0 flex flex-col justify-center items-start w-full max-w-7xl mx-auto">
+                            <div class="max-w-7xl text-white px-4  space-y-6">
+                                <h1 class="text-4xl lg:text-5xl font-normal drop-shadow-amber-100 text-shadow-sm">Complete Interior & Turnkey Solutions</h1>
+                                <p class="text-lg lg:text-xl max-w-3xl text-shadow-sm drop-shadow-amber-50">
+                                    We design, plan, and execute interiors that reflect your lifestyle — with turnkey
+                                    services covering everything from concept to finish.
+                                </p>
+
+                                <a href="contact.html"><button
+                                        class="px-6 py-3 bg-[#fbc493] text-[#09433b] font-medium hover:bg-[#e3a87c] transition">Get
+                                        a Quote</button></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="relative w-full h-screen overflow-hidden">
+                        <img src="assets/hero/banner3.jpg" alt="Hero Image"
+                            class="w-full h-full object-cover brightness-75">
+
+                        <div class="absolute inset w-full bg-black/40"></div>
+                        <div class="absolute inset-0 flex flex-col justify-center items-start w-full max-w-7xl mx-auto">
+                            <div class="max-w-7xl text-white px-4  space-y-6">
+                                <h1 class="text-4xl lg:text-5xl font-normal drop-shadow-amber-100 text-shadow-sm">Crafted Furniture, Built for You</h1>
+                                <p class="text-lg lg:text-xl max-w-3xl text-shadow-sm drop-shadow-amber-50">
+                                    From modular kitchens to wardrobes and bespoke interiors — our customized furniture
+                                    brings elegance and functionality to every space.
+                                </p>
+
+                                <a href="contact.html"><button
+                                        class="px-6 py-3 bg-[#fbc493] text-[#09433b] font-medium hover:bg-[#e3a87c] transition">Get
+                                        a Quote</button></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- If we need pagination -->
+            <div class="swiper-pagination"></div>
+
+            <!-- If we need navigation buttons -->
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
+        </div>
+    </section>
+    <!-- how we work -->
+    <section class="w-full py-10 lg:py-24 px-3 lg:px-16 xl:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div>
+                <h2 class="text-3xl lg:text-4xl font-stretch-normal text-center text-[#09433b] uppercase">How we Work
+                </h2>
+                <p class="mt-4 text-center text-lg text-gray-600"></p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 mt-12 space-y-6  lg:space-x-0 md:space-y-0">
+                <div class="relative py-8 pt-12 px-4 shadow-xs shadow-[#fbc493] rounded-sm border border-[#fbc493] lg:border-0 md:mb-6 lg:mb-0 md:mr-6 lg:mr-0">
+                    <span
+                        class="absolute top-0 left-0 bg-[#fbc493] text-[#09433b] font-bold text-lg rounded-br-md px-2 py-1">1</span>
+                    <h5 class="font-normal text-xl text-[#09433b] mb-3">Consultation & Design</h5>
+                    <p class="text-gray-700">We begin with a detailed discussion to understand your requirements and
+                        propose design solutions.
+                    </p>
+                </div>
+                <div class="relative py-8 pt-12 px-4 shadow-xs shadow-[#fbc493] rounded-sm border border-[#fbc493] lg:border-0 md:mb-6 lg:mb-0">
+                    <span
+                        class="absolute top-0 left-0 bg-[#fbc493] text-[#09433b] font-bold text-lg rounded-br-md px-2 py-1">2</span>
+                    <h5 class="font-normal text-xl text-[#09433b] mb-3">Planning & Budgeting</h5>
+                    <p class="text-gray-700">A transparent plan with clear costs, timelines, and materials is shared
+                        before execution begins.
+                    </p>
+                </div>
+                <div class="relative py-8 pt-12 px-4 shadow-xs shadow-[#fbc493] rounded-sm border border-[#fbc493] lg:border-0 md:mb-6 lg:mb-0 md:mr-6 lg:mr-0">
+                    <span
+                        class="absolute top-0 left-0 bg-[#fbc493] text-[#09433b] font-bold text-lg rounded-br-md px-2 py-1">3</span>
+                    <h5 class="font-normal text-xl text-[#09433b] mb-3">Execution & Supervision</h5>
+                    <p class="text-gray-700">Our skilled team executes the project with constant supervision to ensure
+                        quality at every stage.
+                    </p>
+                </div>
+                <div class="relative py-8 pt-12 px-4 shadow-xs shadow-[#fbc493] rounded-sm border border-[#fbc493] lg:border-0 md:mb-6 lg:mb-0">
+                    <span
+                        class="absolute top-0 left-0 bg-[#fbc493] text-[#09433b] font-bold text-lg rounded-br-md px-2 py-1">4</span>
+                    <h5 class="font-normal text-xl text-[#09433b] mb-3">Delivery & Support</h5>
+                    <p class="text-gray-700 text-base">On-time handover of your project with continuous support and
+                        guidance post-delivery.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- services -->
+    <section class="services w-full py-10 lg:py-24 px-3 lg:px-16 xl:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div>
+                <h2 class="text-3xl lg:text-4xl font-stretch-normal text-center text-[#09433b] uppercase">Our Services
+                </h2>
+                <p class="mt-4 text-center text-lg text-gray-600"></p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 mt-12 mb-8 lg:mb-0">
+                <div class=" overflow-hidden min-h-[50vh]">
+                    <img src="assets/images/residential.jpg" alt="" class="w-full h-full object-cover  min-h-[425px]">
+                </div>
+                <div>
+                    <div class="py-4 lg:p-8">
+                        <h3 class="text-2xl font-normal text-[#09433b] mb-4">Customized Furniture</h3>
+                        <p class="text-gray-700 mb-4 text-base lg:text-sm xl:text-base">At Edifice, we craft furniture
+                            tailored to your lifestyle and space. Our designs combine aesthetics, functionality, and
+                            durability to create pieces that elevate your home or office. <br> We specialize in modular
+                            furniture solutions, wardrobes and storage systems, kitchen furniture and cabinets, and
+                            office workspaces.</p>
+
+                        <a href="#!"><button class="px-3 py-1.5 mt-3 lg:mt-6"> Learn More </button></a>
+                    </div>
+                </div>
+            </div>
+            <div class="grid lg:grid-cols-2 mb-8 lg:mb-0">
+                <div class="lg:hidden  overflow-hidden h-[50vh]">
+                    <img src="assets/images/turnkey.jpg" alt="" class="w-full h-full object-cover">
+                </div>
+                <div>
+                    <div class="py-4 lg:p-8">
+                        <h3 class="text-2xl font-normal text-[#09433b] mb-4">Turnkey</h3>
+                        <p class="text-gray-700 mb-4 text-base lg:text-sm xl:text-base">We manage your project
+                            end-to-end, delivering complete interior and construction solutions. From planning to
+                            execution, our team ensures every detail is handled efficiently.<br> Services include design
+                            and project planning, interior fit-out and finishing, electrical, plumbing and flooring, and
+                            comprehensive turnkey solutions.</p>
+
+                        <a href="#!"><button class="px-3 py-1.5 mt-3 lg:mt-6"> Learn More </button></a>
+                    </div>
+                </div>
+                <div class="hidden lg:block  overflow-hidden min-h-[50vh]">
+                    <img src="assets/images/turnkey.jpg" alt="" class="w-full h-full object-cover min-h-[425px]">
+                </div>
+            </div>
+            <div class="grid lg:grid-cols-2">
+                <div class=" overflow-hidden min-h-[50vh]">
+                    <img src="assets/images/civil.jpg" alt="" class="w-full h-full object-cover  min-h-[425px]">
+                </div>
+                <div>
+                    <div class="py-4 lg:p-8">
+                        <h3 class="text-2xl font-normal text-[#09433b] mb-4">Civil & Construction</h3>
+                        <p class="text-gray-700 mb-4 text-base lg:text-sm xl:text-base">Edifice provides reliable civil
+                            and construction services for residential and commercial spaces. We deliver quality
+                            structures on time, ensuring safety and excellence in every project.<br>Our offerings
+                            include residential construction (homes, villas, apartments), commercial construction
+                            (offices, shops, hotels), structural work and civil engineering, as well as renovation and
+                            remodeling projects.</p>
+
+                        <a href="#!"><button class="px-3 py-1.5 mt-3 lg:mt-6"> Learn More </button></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- why choose edifice  -->
+    <section class="services w-full py-10 lg:py-24 px-3 lg:px-16 xl:px-8 bg-[#09433b]">
+        <div class="max-w-7xl mx-auto">
+            <div>
+                <h2 class="text-3xl lg:text-4xl font-stretch-normal text-center text-[#fff] uppercase">Why choose Us
+                </h2>
+                <p class="mt-4 text-center text-lg text-gray-600"></p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 mt-12 gap-6">
+                <div class="p-6 py-8 border border-[#fbc493] rounded-md">
+                    <div class="overflow-hidden mb-3 ">
+                        <img src="" alt="" class="w-16 h-16 object-contain">
+                    </div>
+                    <h5 class="mt-2 text-lg font-normal text-[#fbc493] mb-2">Tailored Solutions</h5>
+                    <p class="text-[#fff] text-base">Every project is customized to match your needs, style, and budget.
+                    </p>
+                </div>
+                <!-- 2 -->
+                <div class="p-6 py-8 border border-[#fbc493] rounded-md">
+                    <div class="overflow-hidden mb-3">
+                        <img src="" alt="" class="w-16 h-16 object-contain">
+                    </div>
+                    <h5 class="mt-2 text-lg font-normal text-[#fbc493] mb-2">End-to-End Expertise</h5>
+                    <p class="text-[#fff] text-base">From design to final delivery, we handle every detail with
+                        precision.</p>
+                </div>
+                <!-- 3 -->
+                <div class="p-6 py-8 border border-[#fbc493] rounded-md">
+                    <div class="overflow-hidden mb-3">
+                        <img src="" alt="" class="w-16 h-16 object-contain">
+                    </div>
+                    <h5 class="mt-2 text-lg font-normal text-[#fbc493] mb-2">Quality Assurance</h5>
+                    <p class="text-[#fff] text-base">Premium materials and strict quality checks ensure lasting results.
+                    </p>
+                </div>
+                <!-- 4 -->
+                <div class="p-6 py-8 border border-[#fbc493] rounded-md">
+                    <div class="overflow-hidden mb-3">
+                        <img src="" alt="" class="w-16 h-16 object-contain">
+                    </div>
+                    <h5 class="mt-2 text-lg font-normal text-[#fbc493] mb-2">On-Time Delivery</h5>
+                    <p class="text-[#fff] text-base">We prioritize your timelines and ensure projects are completed as
+                        scheduled.</p>
+                </div>
+                <!-- 5 -->
+                <div class="p-6 py-8 border border-[#fbc493] rounded-md">
+                    <div class="overflow-hidden mb-3">
+                        <img src="" alt="" class="w-16 h-16 object-contain">
+                    </div>
+                    <h5 class="mt-2 text-lg font-normal text-[#fbc493] mb-2">Trusted Professionals</h5>
+                    <p class="text-[#fff] text-base">Our team of experts is dedicated to delivering exceptional results.
+                    </p>
+                </div>
+                <!-- 6 -->
+                <div class="p-6 py-8 border border-[#fbc493] rounded-md">
+                    <div class="overflow-hidden mb-3">
+                        <img src="" alt="" class="w-16 h-16 object-contain">
+                    </div>
+                    <h5 class="mt-2 text-lg font-normal text-[#fbc493] mb-2">After-Support Service</h5>
+                    <p class="text-[#fff] text-base">We provide ongoing support and maintenance to ensure your .</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- testimonials -->
+    <section class="w-full py-10 lg:py-24 px-3 lg:px-16 xl:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div>
+                <h2 class="text-3xl lg:text-4xl font-stretch-normal text-center text-[#09433b] uppercase">Testimonials
+                </h2>
+                <p class="mt-4 text-center text-lg text-gray-600">What our clients says about us</p>
+            </div>
+            <div class="mt-12 space-y-8 w-full">
+                <!-- Slider main container -->
+                <div class="swiper testimonial-swiper w-full h-fit">
+                    <!-- Additional required wrapper -->
+                    <div class="swiper-wrapper">
+                        <!-- Slides -->
+                        <div class="swiper-slide">
+                            <div class="p-6 lg:p-12 border border-[#fbc493] rounded-md shadow-xs shadow-[#fbc493]">
+                                <p class="text-gray-700 italic text-base lg:text-lg">"Edifice transformed our home
+                                    beautifully. Their attention to detail and quality craftsmanship exceeded our
+                                    expectations. Highly recommend their services!"</p>
+                                <div class="mt-6 flex items-center space-x-4">
+                                    <img src="assets/testimonials/user1.jpg" alt="Client Photo"
+                                        class="w-12 h-12 rounded-full object-cover">
+                                    <div>
+                                        <h5 class="text-lg font-medium text-[#09433b]">John Doe</h5>
+                                        <p class="text-sm text-gray-500">Homeowner</p>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="swiper-slide">Slide 2</div>
+                        <div class="swiper-slide">Slide 3</div>
+                        <div class="swiper-slide">Slide 4</div>
+                        <div class="swiper-slide">Slide 5</div>
+                    </div>
+                    <!-- If we need pagination -->
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- get in touch -->
+    <section class="w-full bg-fixed bg-no-repeat bg-cover h-[50vh] lg:h-[80vh]"
+        style="background-image: url('assets/hero/contact-bg.jpg')">
+        <div class=" bg-black/40 w-full h-full flex justify-center items-center">
+            <div class=" p-8 lg:p-16 max-w-7xl mx-auto text-center text-white">
+                <h2 class="text-3xl lg:text-4xl font-stretch-normal text-center text-[#fbc493] uppercase">Get in Touch
+                </h2>
+                <p class="mt-4 text-center text-lg">Ready to transform your space? Contact us today for a free
+                    consultation and quote!</p>
+                <a href="contact.html"><button
+                        class="mt-6 px-4 py-1.5 bg-[#fbc493] text-[#09433b] font-medium hover:bg-[#e3a87c] transition">Contact
+                        Us</button></a>
+            </div>
+        </div>
+
+    </section>
+    <!-- footer -->
+    <footer class="pt-10 lg:pt-24 px-3 lg:px-16 xl:px-8 bg-[#09433b]">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center py-2 border-t border-[#fbc493]">
+                <p class="text-[#fff] lg:text-xs xl:text-sm text-center">Copyright © 2025 EDIFICE DESIGNER . All rights reserved. Powered By <a href="https://rantechnology.in/" target="_blank" class="text-base hover:text-[#fbc493] transition-all duration-150">Rantechnology</a></p>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <!-- scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    <script src="js/preloader.js"></script>
+
+</body>
+
+</html>

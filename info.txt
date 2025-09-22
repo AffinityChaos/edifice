@@ -1,0 +1,11 @@
+Color Codes 
+Peach - fbc493
+Green - 09433b
+
+
+Contact details:-
+mobile: +91 99999 98398
+email: info@edificedesigners.com
+
+
+npx @tailwindcss/cli -i ./css/input.css -o ./css/style.css --watch
