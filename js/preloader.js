@@ -48,7 +48,17 @@ document.addEventListener("DOMContentLoaded", function () {
   const testimonial_swiper = new Swiper('.testimonial-swiper', {
     loop: true,
     slidesPerView: 1,
+    effect: "coverflow",
+      grabCursor: true,
+      centeredSlides: true,
     spaceBetween: 10,
+    coverflowEffect: {
+        rotate: 10,
+        stretch: 0,
+        depth: 30,
+        modifier: 1,
+        slideShadows: true,
+      },
     // If we need pagination
     pagination: {
       el: ".swiper-pagination",

@@ -174,3 +174,15 @@ section button:hover::before {
 
 
 
+.testimonial-swiper {
+  padding-bottom: 50px; /* gives space for pagination */
+  position: relative;
+}
+
+.testimonial-swiper .swiper-pagination {
+  position: absolute;
+  bottom: 0;     /* sticks it below the slider */
+  left: 0;
+  width: 100%;
+  text-align: center;
+}
