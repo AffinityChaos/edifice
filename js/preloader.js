@@ -56,6 +56,12 @@ document.addEventListener("DOMContentLoaded", function () {
       el: ".swiper-pagination",
       dynamicBullets: true,
     },
+    // Navigation arrows
+    navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev'
+    },
+
     breakpoints: {
         640: {
           slidesPerView: 1,

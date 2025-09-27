@@ -156,24 +156,27 @@ section button:hover::before {
  width: 100%;
 }
 
-/* Common styles for both buttons */
-.swiper-button-next,
-.swiper-button-prev {
-  color: #fff;              /* Change arrow color */
-  width: 40px;              /* Button width */
-  height: 40px;             /* Button height */
-  background: rgba(0, 0, 0, 0.5); /* Background behind arrow */
-  border-radius: 2%;       /* Make them circular */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: 0.3s ease;
-  overflow: hidden;
-  position: relative;
+.swiper-button-prev, .swiper-button-next{
+    color:#fff;
 }
 
-
-
+ .swiper-button-prev, .swiper-button-next{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    background-color: rgba(0, 0, 0, 0.6);
+    transition:all 0.4s ease;
+}
+ .swiper-button-prev svg, .swiper-button-next svg{
+    width:80%;
+    height:60%;
+}
+.hero .swiper-button-prev:hover{
+    box-shadow:1px 1px 1px #fff;
+}
+ .hero .swiper-button-next:hover{
+    box-shadow:-1px 1px 1px #fff;
+ }
 .testimonial-swiper {
   padding-bottom: 50px; /* gives space for pagination */
   position: relative;
