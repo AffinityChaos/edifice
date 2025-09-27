@@ -327,6 +327,9 @@
   .h-68 {
     height: calc(var(--spacing) * 68);
   }
+  .h-\[40vh\] {
+    height: 40vh;
+  }
   .h-\[50vh\] {
     height: 50vh;
   }
